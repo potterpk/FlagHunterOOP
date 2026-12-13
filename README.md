@@ -2,8 +2,8 @@
 
 A small Capture the Flag (CTF) game that runs in the terminal, built for CSC 260 (Object-Oriented Programming).
 
-Solve puzzles across three categories (Crypto, Web, Forensics) and submit flags in the form `DSU{...}`.
-Hints are available but lower that challenge's reward.
+Solve six puzzles across three categories (Crypto, Web, Forensics) and submit flags in the form `DSU{...}`.
+Hints are available but lower that challenge's reward. Solving on the first try with no hints earns a 1.5x bonus.
 
 ## Running
 

@@ -1,6 +1,5 @@
 namespace FlagHunter;
 
-/// <summary>Small helpers for colored console output.</summary>
 public static class ConsoleUi
 {
     public static void WriteColor(string text, ConsoleColor color)

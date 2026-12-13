@@ -4,6 +4,8 @@ namespace FlagHunter;
 
 public class Game
 {
+    private const double FirstTryBonus = 1.5;
+
     private readonly List<Challenge> _challenges;
     private Player _player = null!;
 
@@ -77,7 +79,7 @@ public class Game
             return;
         }
 
-        // Polymorphism: we don't care which kind of challenge this is.
+        // works for any challenge type (polymorphism)
         challenge.DisplayPrompt();
 
         while (true)
@@ -102,9 +104,17 @@ public class Game
             if (challenge.SubmitFlag(input))
             {
                 Console.Clear();
-                // TODO: bonus for solving first try w/ no hints
-                _player.AddPoints(challenge.Points);
-                ConsoleUi.WriteColor($"Correct! +{challenge.Points} points.", ConsoleColor.Green);
+                if (challenge.EarnedBonus)
+                {
+                    _player.AddPoints(challenge.Points, FirstTryBonus);
+                    ConsoleUi.WriteColor($"Correct! First try with no hints, so you get a {FirstTryBonus}x bonus!",
+                        ConsoleColor.Green);
+                }
+                else
+                {
+                    _player.AddPoints(challenge.Points);
+                    ConsoleUi.WriteColor($"Correct! +{challenge.Points} points.", ConsoleColor.Green);
+                }
                 Console.WriteLine();
                 return;
             }

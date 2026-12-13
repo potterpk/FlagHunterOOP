@@ -23,7 +23,7 @@ public class CryptoChallenge : Challenge
     {
         _cipherType = cipherType;
         _hints = hints;
-        // The ciphertext is built from the flag here, so the flag itself is never stored twice.
+        // build the ciphertext from the flag so i dont have to store it twice
         _cipherText = cipherType == CipherType.Caesar
             ? CaesarShift(flag, caesarShift)
             : Convert.ToBase64String(Encoding.UTF8.GetBytes(flag));

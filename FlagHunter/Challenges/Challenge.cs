@@ -1,13 +1,9 @@
 namespace FlagHunter.Challenges;
 
-/// <summary>
-/// Base class for every challenge. Abstract because a "plain" challenge
-/// with no category doesn't make sense.
-/// </summary>
+// abstract bc a challenge with no category doesnt really make sense
 public abstract class Challenge : IHintable
 {
-    // Encapsulation: the flag is private and has NO getter.
-    // The only way to check it is SubmitFlag().
+    // no getter on purpose, only way to check it is SubmitFlag()
     private readonly string _flag;
     private int _points;
 
@@ -16,18 +12,17 @@ public abstract class Challenge : IHintable
     public int HintCost { get; }
     public bool IsSolved { get; private set; }
 
-    // Custom setter: the reward can never drop below 0.
+    // points cant go below 0
     public int Points
     {
         get => _points;
         protected set => _points = value < 0 ? 0 : value;
     }
 
-    // Protected: subclasses can read these, outside code can't.
+    // subclasses can use these, nothing else can
     protected int Attempts { get; private set; }
     protected int HintsUsed { get; private set; }
 
-    // Subclasses say how many hints they have.
     protected abstract int HintCount { get; }
 
     protected Challenge(string name, int points, string flag, int hintCost)
@@ -37,6 +32,9 @@ public abstract class Challenge : IHintable
         _flag = flag;
         HintCost = hintCost;
     }
+
+    // first try + no hints = bonus
+    public bool EarnedBonus => IsSolved && Attempts == 1 && HintsUsed == 0;
 
     public bool SubmitFlag(string guess)
     {
@@ -52,9 +50,7 @@ public abstract class Challenge : IHintable
 
     public bool HasMoreHints => HintsUsed < HintCount;
 
-    /// <summary>
-    /// Gives the next hint. Each hint lowers this challenge's reward by HintCost.
-    /// </summary>
+    // each hint takes HintCost off this challenge
     public string GetHint()
     {
         if (!HasMoreHints)
@@ -66,7 +62,7 @@ public abstract class Challenge : IHintable
         return hint;
     }
 
-    // Polymorphism: each subclass shows its own puzzle and its own hints.
+    // each challenge type does these its own way
     public abstract void DisplayPrompt();
     protected abstract string GetHintText(int hintNumber);
 

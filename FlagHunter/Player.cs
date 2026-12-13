@@ -4,7 +4,7 @@ public class Player
 {
     public string Name { get; }
 
-    // Anyone can read the score, only Player can change it.
+    // private set so only Player can change these
     public int Score { get; private set; }
     public int HintsUsed { get; private set; }
     public int ChallengesSolved { get; private set; }
@@ -18,6 +18,12 @@ public class Player
     {
         Score += points;
         ChallengesSolved++;
+    }
+
+    // overload for the first try bonus
+    public void AddPoints(int points, double multiplier)
+    {
+        AddPoints((int)Math.Round(points * multiplier));
     }
 
     public void RecordHint()
