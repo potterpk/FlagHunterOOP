@@ -27,7 +27,7 @@ public class ForensicsChallenge : Challenge
         Console.WriteLine(new string('-', 60));
     }
 
-    // Turns bytes into hexdump-style lines (an offset, then up to 16 bytes).
+    // turns bytes into lines like a hexdump (offset then 16 bytes)
     public static string[] ToHexDump(byte[] data)
     {
         var lines = new List<string>();

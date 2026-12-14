@@ -3,14 +3,14 @@ using FlagHunter.Challenges;
 
 namespace FlagHunter;
 
-// All the challenges are set up here so Game doesn't have to.
+// all the challenges are set up here so Game doesn't have to
 public static class ChallengeFactory
 {
     public static List<Challenge> CreateAll()
     {
         return new List<Challenge>
         {
-            // Crypto
+            // crypto
             new CryptoChallenge(
                 "Hail Caesar", 100, "DSU{caesar_salad}", CipherType.Caesar,
                 new[]
@@ -28,7 +28,7 @@ public static class ChallengeFactory
                     "It's Base64. Try decoding it (CyberChef works great)."
                 }),
 
-            // Web
+            // web
             new WebChallenge(
                 "View Source", 100, "DSU{always_check_the_source}", "http://dsu-portal.local/login",
                 new[]
@@ -73,7 +73,7 @@ public static class ChallengeFactory
                     "Follow the order on the 'var secret' line, not the order they're declared."
                 }),
 
-            // Forensics
+            // forensics
             new ForensicsChallenge(
                 "Needle in a Log", 150, "DSU{gr3p_is_your_friend}", "/var/log/apache2/access.log",
                 new[]
@@ -105,7 +105,7 @@ public static class ChallengeFactory
         };
     }
 
-    // Makes a fake PNG file with the flag hidden in a text chunk.
+    // makes a fake png file with the flag hidden in a text chunk
     private static byte[] BuildSuspiciousFile(string flag)
     {
         var bytes = new List<byte> { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A };
