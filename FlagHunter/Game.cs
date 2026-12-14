@@ -30,7 +30,7 @@ public class Game
                 continue;
             }
 
-            // score and quit are always the last 2 options
+            // Score and Quit are always the last two menu options.
             if (choice == _challenges.Count + 2)
                 break;
 
@@ -111,7 +111,7 @@ public class Game
             }
 
             ConsoleUi.WriteColor("Nope, that's not the flag. Try again.", ConsoleColor.Red);
-            // after 3 wrong guesses remind them hints exist
+            // After 3 wrong guesses, remind the player that hints exist.
             if (challenge.Attempts >= 3 && challenge.HasMoreHints)
                 ConsoleUi.WriteColor("(Stuck? Type 'hint' to buy a hint.)", ConsoleColor.DarkGray);
         }

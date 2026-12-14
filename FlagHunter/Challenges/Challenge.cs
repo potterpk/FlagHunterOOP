@@ -1,9 +1,9 @@
 namespace FlagHunter.Challenges;
 
-// abstract bc a challenge with no category doesnt really make sense
+// Abstract because a challenge with no category doesn't make sense.
 public abstract class Challenge : IHintable
 {
-    // no getter on purpose, only way to check it is SubmitFlag()
+    // No getter on purpose: the only way to check the flag is SubmitFlag().
     private readonly string _flag;
     private readonly string[] _hints;
     private int _points;
@@ -13,7 +13,7 @@ public abstract class Challenge : IHintable
     public int HintCost { get; }
     public bool IsSolved { get; private set; }
 
-    // points cant go below 0
+    // Points can't go below 0.
     public int Points
     {
         get => _points;
@@ -32,7 +32,7 @@ public abstract class Challenge : IHintable
         HintCost = hintCost;
     }
 
-    // first try + no hints = bonus
+    // First try with no hints earns the bonus.
     public bool EarnedBonus => IsSolved && Attempts == 1 && HintsUsed == 0;
 
     public bool SubmitFlag(string guess)

@@ -18,7 +18,7 @@ public class Player
         ChallengesSolved++;
     }
 
-    // used for the first try bonus
+    // Used for the first-try bonus.
     public void AddPoints(int points, double multiplier)
     {
         AddPoints((int)Math.Round(points * multiplier));
