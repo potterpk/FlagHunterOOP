@@ -40,16 +40,12 @@ public abstract class Challenge : IHintable
         if (IsSolved) return true;
 
         Attempts++;
-        if (guess.Trim() == _flag)
-        {
-            IsSolved = true;
-        }
+        IsSolved = guess.Trim() == _flag;
         return IsSolved;
     }
 
     public bool HasMoreHints => HintsUsed < _hints.Length;
 
-    // each hint takes HintCost off this challenge
     public string GetHint()
     {
         if (!HasMoreHints)
@@ -61,7 +57,6 @@ public abstract class Challenge : IHintable
         return hint;
     }
 
-    // each challenge type shows itself its own way
     public abstract void DisplayPrompt();
 
     public override string ToString() =>

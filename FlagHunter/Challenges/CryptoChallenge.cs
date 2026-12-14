@@ -40,16 +40,16 @@ public class CryptoChallenge : Challenge
 
     private static string CaesarShift(string text, int shift)
     {
-        var sb = new StringBuilder();
+        string result = "";
         foreach (char c in text)
         {
-            if (char.IsUpper(c))
-                sb.Append((char)('A' + (c - 'A' + shift) % 26));
-            else if (char.IsLower(c))
-                sb.Append((char)('a' + (c - 'a' + shift) % 26));
+            if (c >= 'A' && c <= 'Z')
+                result += (char)('A' + (c - 'A' + shift) % 26);
+            else if (c >= 'a' && c <= 'z')
+                result += (char)('a' + (c - 'a' + shift) % 26);
             else
-                sb.Append(c);
+                result += c;
         }
-        return sb.ToString();
+        return result;
     }
 }

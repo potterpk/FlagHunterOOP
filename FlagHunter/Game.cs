@@ -7,26 +7,19 @@ public class Game
     private const double FirstTryBonus = 1.5;
 
     private readonly List<Challenge> _challenges;
-    private Player _player = null!;
+    private readonly Player _player;
 
-    public Game(List<Challenge> challenges)
+    public Game(List<Challenge> challenges, Player player)
     {
         _challenges = challenges;
+        _player = player;
     }
 
     public void Run()
     {
-        ConsoleUi.PrintTitle();
-
-        string name = "";
-        while (string.IsNullOrWhiteSpace(name))
-            name = ConsoleUi.Prompt("Enter your hacker name: ").Trim();
-        _player = new Player(name);
-
         Console.WriteLine($"\nWelcome, {_player.Name}. Flags look like DSU{{something}}. Good luck!\n");
 
-        bool running = true;
-        while (running && !AllSolved())
+        while (!AllSolved())
         {
             ShowMenu();
             string input = ConsoleUi.Prompt("> ");
@@ -37,15 +30,14 @@ public class Game
                 continue;
             }
 
-            int scoreOption = _challenges.Count + 1;
-            int quitOption = _challenges.Count + 2;
+            // score and quit are always the last 2 options
+            if (choice == _challenges.Count + 2)
+                break;
 
             if (choice >= 1 && choice <= _challenges.Count)
                 PlayChallenge(_challenges[choice - 1]);
-            else if (choice == scoreOption)
+            else if (choice == _challenges.Count + 1)
                 ShowScore();
-            else if (choice == quitOption)
-                running = false;
             else
                 ConsoleUi.WriteColor("That's not an option.\n", ConsoleColor.Red);
         }
@@ -79,7 +71,6 @@ public class Game
             return;
         }
 
-        // works for any challenge type (polymorphism)
         challenge.DisplayPrompt();
 
         while (true)
@@ -93,13 +84,13 @@ public class Game
                 return;
             }
 
-            if (input.Equals("hint", StringComparison.OrdinalIgnoreCase))
+            if (input.Length == 0) continue;
+
+            if (input.ToLower() == "hint")
             {
                 BuyHint(challenge);
                 continue;
             }
-
-            if (input.Length == 0) continue;
 
             if (challenge.SubmitFlag(input))
             {
@@ -120,6 +111,7 @@ public class Game
             }
 
             ConsoleUi.WriteColor("Nope, that's not the flag. Try again.", ConsoleColor.Red);
+            // after 3 wrong guesses remind them hints exist
             if (challenge.Attempts >= 3 && challenge.HasMoreHints)
                 ConsoleUi.WriteColor("(Stuck? Type 'hint' to buy a hint.)", ConsoleColor.DarkGray);
         }
@@ -134,9 +126,10 @@ public class Game
         }
 
         string answer = ConsoleUi.Prompt(
-            $"A hint lowers this challenge's reward by {challenge.HintCost} pts " +
-            $"(currently {challenge.Points}). Buy it? (y/n): ");
-        if (!answer.Trim().StartsWith("y", StringComparison.OrdinalIgnoreCase))
+            $"Hint costs {challenge.HintCost} pts off this challenge " +
+            $"(worth {challenge.Points} right now). Buy it? (y/n): ");
+        answer = answer.Trim().ToLower();
+        if (answer != "y" && answer != "yes")
             return;
 
         _player.RecordHint();

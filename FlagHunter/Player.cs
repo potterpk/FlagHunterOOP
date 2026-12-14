@@ -3,8 +3,6 @@ namespace FlagHunter;
 public class Player
 {
     public string Name { get; }
-
-    // private set so only Player can change these
     public int Score { get; private set; }
     public int HintsUsed { get; private set; }
     public int ChallengesSolved { get; private set; }
@@ -20,7 +18,7 @@ public class Player
         ChallengesSolved++;
     }
 
-    // overload for the first try bonus
+    // used for the first try bonus
     public void AddPoints(int points, double multiplier)
     {
         AddPoints((int)Math.Round(points * multiplier));
