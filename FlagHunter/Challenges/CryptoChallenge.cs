@@ -12,17 +12,14 @@ public class CryptoChallenge : Challenge
 {
     private readonly string _cipherText;
     private readonly CipherType _cipherType;
-    private readonly string[] _hints;
 
     public override string Category => "Crypto";
-    protected override int HintCount => _hints.Length;
 
     public CryptoChallenge(string name, int points, string flag, CipherType cipherType,
                            string[] hints, int caesarShift = 3, int hintCost = 25)
-        : base(name, points, flag, hintCost)
+        : base(name, points, flag, hints, hintCost)
     {
         _cipherType = cipherType;
-        _hints = hints;
         // build the ciphertext from the flag so i dont have to store it twice
         _cipherText = cipherType == CipherType.Caesar
             ? CaesarShift(flag, caesarShift)
@@ -39,11 +36,7 @@ public class CryptoChallenge : Challenge
         Console.WriteLine(_cipherType == CipherType.Caesar
             ? "It looks like the letters have been scrambled somehow..."
             : "It's a weird string of letters and numbers that ends in an odd character.");
-        if (Attempts >= 3)
-            ConsoleUi.WriteColor("(Stuck? Type 'hint' to buy a hint.)", ConsoleColor.DarkGray);
     }
-
-    protected override string GetHintText(int hintNumber) => _hints[hintNumber];
 
     private static string CaesarShift(string text, int shift)
     {

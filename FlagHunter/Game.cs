@@ -120,6 +120,8 @@ public class Game
             }
 
             ConsoleUi.WriteColor("Nope, that's not the flag. Try again.", ConsoleColor.Red);
+            if (challenge.Attempts >= 3 && challenge.HasMoreHints)
+                ConsoleUi.WriteColor("(Stuck? Type 'hint' to buy a hint.)", ConsoleColor.DarkGray);
         }
     }
 

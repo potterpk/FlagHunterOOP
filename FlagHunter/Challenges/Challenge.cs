@@ -5,6 +5,7 @@ public abstract class Challenge : IHintable
 {
     // no getter on purpose, only way to check it is SubmitFlag()
     private readonly string _flag;
+    private readonly string[] _hints;
     private int _points;
 
     public string Name { get; }
@@ -19,17 +20,15 @@ public abstract class Challenge : IHintable
         protected set => _points = value < 0 ? 0 : value;
     }
 
-    // subclasses can use these, nothing else can
-    protected int Attempts { get; private set; }
+    public int Attempts { get; private set; }
     protected int HintsUsed { get; private set; }
 
-    protected abstract int HintCount { get; }
-
-    protected Challenge(string name, int points, string flag, int hintCost)
+    protected Challenge(string name, int points, string flag, string[] hints, int hintCost)
     {
         Name = name;
         Points = points;
         _flag = flag;
+        _hints = hints;
         HintCost = hintCost;
     }
 
@@ -48,7 +47,7 @@ public abstract class Challenge : IHintable
         return IsSolved;
     }
 
-    public bool HasMoreHints => HintsUsed < HintCount;
+    public bool HasMoreHints => HintsUsed < _hints.Length;
 
     // each hint takes HintCost off this challenge
     public string GetHint()
@@ -56,15 +55,14 @@ public abstract class Challenge : IHintable
         if (!HasMoreHints)
             return "No more hints for this one. You've got this!";
 
-        string hint = GetHintText(HintsUsed);
+        string hint = _hints[HintsUsed];
         HintsUsed++;
         Points -= HintCost;
         return hint;
     }
 
-    // each challenge type does these its own way
+    // each challenge type shows itself its own way
     public abstract void DisplayPrompt();
-    protected abstract string GetHintText(int hintNumber);
 
     public override string ToString() =>
         $"[{Category,-9}] {Name,-24} {Points,4} pts  {(IsSolved ? "SOLVED" : "")}";
